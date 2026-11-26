@@ -7,9 +7,7 @@ import { ogImages, twitterImages } from '@/lib/seo'
 /**
  * 指南落地页（服务端渲染的静态页）
  *
- * 承接 "how to type chinese on <device>" 这类真实搜索需求 —— 这是目前最大的内容缺口
- * （见 ref/growth/guide-content-plan.md）。指南解决具体问题，结尾内链到练习入口，
- * 把搜索流量导进产品。
+ * 回答设备输入和拼音练习问题，结尾链接到对应练习入口。
  */
 
 export function generateStaticParams() {
@@ -94,7 +92,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <section className="mt-10 rounded-2xl border border-line bg-card p-6">
         <h2 className="text-lg font-semibold">Now practise it</h2>
         <p className="mt-1 text-xs text-dim">
-          Your keyboard is set up. Type pinyin, get graded letter by letter, and let spaced repetition
+          Type pinyin, get graded letter by letter, and let spaced repetition
           bring back the words you miss. No account.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">

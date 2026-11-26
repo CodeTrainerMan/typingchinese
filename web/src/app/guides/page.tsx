@@ -7,7 +7,7 @@ import { ogImages, twitterImages } from '@/lib/seo'
 export const metadata: Metadata = {
   title: 'Chinese Typing Guides — Set Up Your Keyboard, Then Practise',
   description:
-    'Step-by-step guides for typing Chinese on Windows, Mac, iPhone and Android: install the pinyin input method, switch keyboards, and type ü with v.',
+    'Practise pinyin spelling and tones in your browser, or learn to set up Chinese input on Windows, Mac, iPhone and Android.',
   alternates: { canonical: '/guides' },
   openGraph: {
     title: 'Chinese Typing Guides',
@@ -30,8 +30,8 @@ export default function GuidesPage() {
 
       <h1 className="mt-3 text-2xl font-semibold sm:text-3xl">Chinese typing guides</h1>
       <p className="mt-4 text-sm leading-6 text-dim sm:text-base">
-        How to type Chinese on each device — installing the pinyin input method, switching keyboards,
-        and the small conventions (like typing ü as v) that every real input method follows.
+        Practise pinyin spelling and tones, learn when to type ü with the v key, or set up a Chinese
+        input method on your device.
       </p>
 
       <div className="mt-8 space-y-3">

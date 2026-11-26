@@ -25,6 +25,42 @@ export interface Guide {
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'pinyin-typing-practice-for-beginners',
+    title: 'How to Practise Pinyin Typing Online for Beginners',
+    description:
+      'Practise Mandarin pinyin with an English keyboard. Try 中国 as zhongguo, add tone numbers with zhong1guo2, and review words you miss for free.',
+    keyword: 'pinyin typing practice for beginners',
+    intro:
+      'You can practise Mandarin pinyin on TypingChinese for free with a regular English keyboard. Start with a few HSK 1 words, type the pinyin you see, then try the same words with tone numbers. For example, type zhongguo for 中国 in Full mode or zhong1guo2 in Tones mode. You can start without creating an account.',
+    sections: [
+      {
+        h2: 'Set up your first practice session',
+        body: [
+          'Open the HSK 1 word list linked below and start practising that list. In Settings, choose Follow for Practice mode, Type pinyin for Input method, and Full for Answer mode. Turn on Show pinyin hint if you are still learning how each syllable is spelled.',
+          'Use an English keyboard so TypingChinese can check each letter as you type. If the keyboard opens a row of Chinese character candidates, switch back to English. To practise selecting and committing Chinese characters instead, choose Chinese IME under Input method.',
+        ],
+      },
+      {
+        h2: 'Try these three examples',
+        body: [
+          'Type the syllables together without spaces. In Tones mode, enter the tone number immediately after each syllable. When the written pinyin has ü, use the v key.',
+        ],
+        list: [
+          '中国 (Zhōngguó, China) → zhongguo in Full mode, zhong1guo2 in Tones mode',
+          '学校 (xuéxiào, school) → xuexiao in Full mode, xue2xiao4 in Tones mode',
+          '女儿 (nǚ’ér, daughter) → nver in Full mode, nv3er2 in Tones mode',
+        ],
+      },
+      {
+        h2: 'Listen, type, and review the words you miss',
+        body: [
+          'Type a few words in Follow mode, then replay the word audio if your browser has a Chinese voice. Switch to Tones when the spellings feel familiar. Use the pinyin chart linked below to listen to a syllable on its own if you are unsure how it sounds.',
+          'Open Mistakes to revisit words you got wrong. TypingChinese uses FSRS spaced repetition to schedule reviews and saves your progress in this browser.',
+        ],
+      },
+    ],
+  },
+  {
     slug: 'type-chinese-windows-11',
     title: 'How to Type Chinese on Windows 11 (Pinyin Input Method Setup)',
     description:

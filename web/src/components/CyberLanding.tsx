@@ -390,6 +390,9 @@ export default function CyberLanding() {
           <Link href="/dashboard" className="cyber-footer-link">
             {t('landing.footerDashboard')} ↗
           </Link>
+          <Link href="/guides" lang="en" className="cyber-footer-link">
+            Chinese typing guides
+          </Link>
           <span>{t('landing.footerStatus')}</span>
         </div>
       </div>
