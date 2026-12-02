@@ -13,6 +13,7 @@ import { uk } from './messages/uk'
 import { vi } from './messages/vi'
 import { zhCN } from './messages/zh-CN'
 import { zhTW } from './messages/zh-TW'
+import { ar } from './messages/ar'
 
 /**
  * 语言包是手工维护的，漏一个 key 用户看到的就是裸 key 名。
@@ -34,6 +35,7 @@ const PACKS: Record<string, unknown> = {
   ja,
   ko,
   th,
+  ar,
 }
 
 /** 展开成 'setting.theme' → 文案，便于逐条比对 */
@@ -54,8 +56,8 @@ const BASE = flatten(en)
 const PLACEHOLDERS = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map(m => m[1]).sort()
 
 describe('语言包完整性', () => {
-  it('一共 14 个语言包', () => {
-    expect(Object.keys(PACKS)).toHaveLength(14)
+  it('一共 15 个语言包', () => {
+    expect(Object.keys(PACKS)).toHaveLength(15)
   })
 
   it('英文基准包本身不是空的', () => {

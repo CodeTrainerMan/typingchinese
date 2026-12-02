@@ -19,6 +19,7 @@ import { vi } from './messages/vi'
 import { ja } from './messages/ja'
 import { ko } from './messages/ko'
 import { th } from './messages/th'
+import { ar } from './messages/ar'
 
 const PACKS: Record<string, Messages> = {
   en,
@@ -35,6 +36,7 @@ const PACKS: Record<string, Messages> = {
   ja,
   ko,
   th,
+  ar,
 }
 
 function lookup(pack: Messages, key: string): string | undefined {
@@ -71,6 +73,7 @@ const HTML_LANG: Record<string, string> = {
   ja: 'ja',
   ko: 'ko',
   th: 'th',
+  ar: 'ar',
 }
 
 export function htmlLangOf(locale: Locale): string {

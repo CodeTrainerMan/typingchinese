@@ -23,8 +23,8 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
   const { code } = await params
   const page = getRegionPage(code)
   if (!page) return { title: 'Not found' }
-  const title = `Learn Chinese Typing in ${page.countryEn} — Pinyin Practice for ${page.officialLang} Speakers`
-  const description = `Free pinyin typing practice for learners in ${page.countryEn}. Type to learn Chinese, hear tones, and let spaced repetition fix the words you miss. No account, open source.`
+  const title = page.seoTitle
+  const description = page.seoDescription
   return {
     title,
     description,
@@ -70,7 +70,11 @@ export default async function RegionPageView({ params }: { params: Promise<{ cod
   }
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-4 py-10">
+    <main
+      lang={htmlLangOf(page.locale)}
+      dir={page.locale === 'ar' ? 'rtl' : undefined}
+      className="mx-auto w-full max-w-3xl px-4 py-10"
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

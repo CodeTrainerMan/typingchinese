@@ -411,6 +411,9 @@ export default function CyberLanding() {
           <Link href="/guides" lang="en" className="cyber-footer-link">
             Chinese Typing &amp; Learning Guides
           </Link>
+          <Link href="/region" lang="en" className="cyber-footer-link">
+            Languages &amp; Regions
+          </Link>
           <span>{t('landing.footerStatus')}</span>
         </div>
       </div>

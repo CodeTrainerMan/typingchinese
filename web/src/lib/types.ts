@@ -127,6 +127,7 @@ export type Locale =
   | 'ja'
   | 'ko'
   | 'th'
+  | 'ar'
 
 export interface Statistics {
   date: string // YYYY-MM-DD

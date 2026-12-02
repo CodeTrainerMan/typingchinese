@@ -16,6 +16,7 @@ const COUNTRY_TO_LOCALE: Record<string, Locale> = {
   JP: 'ja', KR: 'ko', RU: 'ru', UA: 'uk',
   FR: 'fr', DE: 'de', ES: 'es', PT: 'pt',
   TH: 'th', VN: 'vi', ID: 'id',
+  SA: 'ar', AE: 'ar', EG: 'ar',
 }
 
 /** 用 IANA 时区粗估国家（一个大国有多时区，但足够区分中/非中） */
@@ -34,6 +35,7 @@ function localeFromTimeZone(tz: string | undefined): Locale | null {
   if (tz.startsWith('Asia/Bangkok')) return 'th'
   if (tz.startsWith('Asia/Ho_Chi_Minh')) return 'vi'
   if (tz.startsWith('Asia/Jakarta')) return 'id'
+  if (tz.startsWith('Asia/Riyadh') || tz.startsWith('Asia/Dubai') || tz.startsWith('Africa/Cairo')) return 'ar'
   // 其余（北美、拉美、大洋洲、非洲等）一律英文
   return 'en'
 }

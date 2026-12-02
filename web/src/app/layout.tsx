@@ -97,6 +97,7 @@ const rootJsonLd = {
         'th',
         'vi',
         'id',
+        'ar',
       ],
       featureList: [
         'Pinyin typing practice with audio tones',

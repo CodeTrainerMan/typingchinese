@@ -19,6 +19,7 @@ import { vi } from './messages/vi'
 import { ja } from './messages/ja'
 import { ko } from './messages/ko'
 import { th } from './messages/th'
+import { ar } from './messages/ar'
 
 /**
  * 已支持的语言；加语言 = 加语言包 + 在这里登记一行。
@@ -39,6 +40,7 @@ export const LOCALES: { code: Locale; label: string; htmlLang: string }[] = [
   { code: 'ja', label: '日本語', htmlLang: 'ja' },
   { code: 'ko', label: '한국어', htmlLang: 'ko' },
   { code: 'th', label: 'ไทย', htmlLang: 'th' },
+  { code: 'ar', label: 'العربية', htmlLang: 'ar' },
 ]
 
 const PACKS: Record<Locale, Messages> = {
@@ -56,6 +58,7 @@ const PACKS: Record<Locale, Messages> = {
   ja,
   ko,
   th,
+  ar,
 }
 
 /** 由语言包结构推导出「a.b.c」形式的 key 联合类型，写错 key 直接编译报错 */
@@ -130,6 +133,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   // html lang 跟随界面语言（TTS 的发音语言是显式指定的 zh-CN，不受影响）
   useEffect(() => {
     document.documentElement.lang = htmlLangOf(locale)
+    document.documentElement.dir = locale === 'ar' ? 'rtl' : 'ltr'
     // 只翻译应用默认标题，保留路由自己的标题。
     if (Object.values(PACKS).some(pack => pack.app.title === document.title)) {
       document.title = (PACKS[locale] ?? en).app.title
