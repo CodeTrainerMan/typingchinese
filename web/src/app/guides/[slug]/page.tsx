@@ -78,7 +78,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           Want to type Chinese in your browser without installing anything?
         </span>
         <div className="flex flex-wrap gap-2">
-          <Link href="/keyboard" className="rounded-lg bg-brand px-3 py-1.5 font-medium text-white hover:opacity-90">
+          <Link href="/keyboard" className="rounded-lg bg-blue-600 px-3 py-1.5 font-medium text-white hover:bg-blue-700">
             Online Pinyin Keyboard →
           </Link>
           <Link href="/typing-test" className="rounded-lg border border-line px-3 py-1.5 font-medium text-ink2 hover:bg-hover">
@@ -121,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
             href="/practice"
-            className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-medium text-white hover:opacity-90"
+            className="inline-flex h-11 items-center rounded-lg bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
           >
             Start typing practice
           </Link>

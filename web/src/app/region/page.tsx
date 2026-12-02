@@ -57,7 +57,7 @@ export default function RegionIndexPage() {
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/practice"
-          className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-medium text-white hover:opacity-90"
+          className="inline-flex h-11 items-center rounded-lg bg-blue-600 px-5 text-sm font-medium text-white hover:bg-blue-700"
         >
           Start typing practice
         </Link>
