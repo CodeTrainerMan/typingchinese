@@ -2,14 +2,14 @@ import type { Metadata } from 'next'
 import { ogImages, twitterImages } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Chinese Vocabulary Lists & HSK 1–6 Dictionaries | TypingChinese',
+  title: 'Study & Research Chinese Vocabulary — HSK 1–6 Mandarin Dictionary | TypingChinese',
   description:
-    'Browse Chinese vocabulary lists: complete HSK 1 to 6 word sets, daily conversations, common idioms, or import your own custom word lists to practice typing.',
+    'Look up, study, and research Chinese and Mandarin vocabulary: complete HSK 1–6 word lists with pinyin, tones, meanings, example sentences, and typing practice.',
   alternates: { canonical: '/dicts' },
   openGraph: {
-    title: 'Chinese Vocabulary Lists & HSK 1–6 Dictionaries',
+    title: 'Study & Research Chinese Vocabulary — HSK 1–6 Mandarin Dictionary',
     description:
-      'Browse Chinese vocabulary lists: HSK 1-6 words, daily conversations, idioms, and custom list import.',
+      'Explore HSK 1–6 Chinese and Mandarin word lists, daily conversations, idioms, and custom vocabulary lookup.',
     url: '/dicts',
     type: 'website',
     images: ogImages,

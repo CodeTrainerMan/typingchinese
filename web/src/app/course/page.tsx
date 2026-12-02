@@ -3,13 +3,13 @@ import CourseIndex from '@/components/CourseIndex'
 import { ogImages, twitterImages } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Chinese Course — Learn Real Spoken Chinese | TypingChinese',
+  title: 'Learn Chinese & Mandarin Course — Spoken Lessons & Typing | TypingChinese',
   description:
-    'Short, practical Chinese lessons: everyday words with pinyin, real example sentences and usage notes, then practise typing them with live feedback.',
+    'Free online Chinese and Mandarin course: learn everyday spoken words with pinyin, native audio, example sentences, and interactive typing practice.',
   alternates: { canonical: '/course' },
   openGraph: {
-    title: 'Chinese Course — Learn Real Spoken Chinese',
-    description: 'Everyday Chinese words with pinyin, real sentences and usage notes.',
+    title: 'Learn Chinese & Mandarin Course — Spoken Lessons & Typing',
+    description: 'Learn Mandarin Chinese with practical everyday words, pinyin, real sentences, and typing practice.',
     url: '/course',
     type: 'website',
     images: ogImages,

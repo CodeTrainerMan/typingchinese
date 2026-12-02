@@ -73,6 +73,20 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <h1 className="mt-3 text-2xl font-semibold leading-tight sm:text-3xl">{g.title}</h1>
       <p className="mt-4 text-sm leading-6 text-dim sm:text-base">{g.intro}</p>
 
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line bg-surface2 px-4 py-3 text-xs sm:text-sm">
+        <span className="text-dim">
+          Want to type Chinese in your browser without installing anything?
+        </span>
+        <div className="flex flex-wrap gap-2">
+          <Link href="/keyboard" className="rounded-lg bg-brand px-3 py-1.5 font-medium text-white hover:opacity-90">
+            Online Pinyin Keyboard →
+          </Link>
+          <Link href="/typing-test" className="rounded-lg border border-line px-3 py-1.5 font-medium text-ink2 hover:bg-hover">
+            Typing Speed Test
+          </Link>
+        </div>
+      </div>
+
       {g.sections.map((s, i) => (
         <section key={i} className="mt-8">
           <h2 className="text-lg font-semibold">{s.h2}</h2>
@@ -110,6 +124,18 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             className="inline-flex h-11 items-center rounded-lg bg-fg px-5 text-sm font-medium text-bg hover:opacity-90"
           >
             Start typing practice
+          </Link>
+          <Link
+            href="/keyboard"
+            className="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm text-ink2 hover:bg-surface2"
+          >
+            Online Pinyin Keyboard
+          </Link>
+          <Link
+            href="/typing-test"
+            className="inline-flex h-11 items-center rounded-lg border border-line px-5 text-sm text-ink2 hover:bg-surface2"
+          >
+            Typing Speed Test
           </Link>
           <Link
             href="/pinyin"

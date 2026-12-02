@@ -2,9 +2,9 @@ import type { Metadata } from 'next'
 import { ogImages, twitterImages } from '@/lib/seo'
 
 export const metadata: Metadata = {
-  title: 'Chinese Pinyin Chart with Audio — Initials, Finals & 4 Tones | TypingChinese',
+  title: 'Learn Mandarin Chinese Pinyin Chart with Audio — Initials, Finals & 4 Tones | TypingChinese',
   description:
-    'Complete interactive Mandarin Chinese pinyin chart with native audio pronunciation. Listen to initials, finals, overall syllables, and practice 4 tones. Free learning tool.',
+    'Learn Mandarin Chinese pinyin online with our interactive chart and native audio. Listen to all 23 initials, 24 finals, whole syllables, and practice the 4 Chinese tones free.',
   alternates: { canonical: '/pinyin' },
   openGraph: {
     title: 'Chinese Pinyin Chart with Audio — Initials, Finals & Tones',
