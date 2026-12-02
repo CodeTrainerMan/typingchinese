@@ -121,7 +121,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
             href="/practice"
-            className="inline-flex h-11 items-center rounded-lg bg-fg px-5 text-sm font-medium text-bg hover:opacity-90"
+            className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-medium text-white hover:opacity-90"
           >
             Start typing practice
           </Link>

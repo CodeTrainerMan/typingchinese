@@ -33,10 +33,33 @@ interface RawDictWord {
   trans?: string
 }
 
+const COMMON_PHRASES: KeyboardEntry[] = [
+  { w: '你好', f: 'nihao', p: 'nǐ hǎo', t: 'hello' },
+  { w: '您好', f: 'ninhao', p: 'nín hǎo', t: 'hello (polite)' },
+  { w: '早上好', f: 'zaoshanghao', p: 'zǎo shang hǎo', t: 'good morning' },
+  { w: '晚安', f: 'wanan', p: 'wǎn ān', t: 'good night' },
+  { w: '谢谢', f: 'xiexie', p: 'xiè xie', t: 'thank you' },
+  { w: '不客气', f: 'bukeqi', p: 'bù kè qi', t: "you're welcome" },
+  { w: '对不起', f: 'duibuqi', p: 'duì bu qǐ', t: 'sorry' },
+  { w: '没关系', f: 'meiguanxi', p: 'méi guān xi', t: "it's okay" },
+  { w: '再见', f: 'zaijian', p: 'zài jiàn', t: 'goodbye' },
+  { w: '请问', f: 'qingwen', p: 'qǐng wèn', t: 'excuse me' },
+  { w: '中文', f: 'zhongwen', p: 'zhōng wén', t: 'Chinese language' },
+  { w: '拼音', f: 'pinyin', p: 'pīn yīn', t: 'pinyin' },
+  { w: '学习', f: 'xuexi', p: 'xué xí', t: 'to study; learn' },
+  { w: '我爱你', f: 'woaini', p: 'wǒ ài nǐ', t: 'I love you' },
+]
+
 function loadKeyboardEntries(): KeyboardEntry[] {
   const files = ['hsk1.json', 'hsk2.json', 'hsk3.json', 'daily.json', 'hsk4.json']
   const seen = new Set<string>()
   const result: KeyboardEntry[] = []
+
+  for (const item of COMMON_PHRASES) {
+    const key = `${item.w}|${item.f}`
+    seen.add(key)
+    result.push(item)
+  }
 
   for (const name of files) {
     try {

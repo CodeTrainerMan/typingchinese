@@ -25,37 +25,60 @@ const TONE_ROWS = [
 
 const PUNCTUATION = ['，', '。', '？', '！', '、', '：', '；', '“', '”', '（', '）', '《', '》']
 
+function findCandidates(entries: KeyboardEntry[], rawInput: string) {
+  const q = rawInput.trim().toLowerCase().replace(/u:/g, 'v')
+  if (!q) return { candidates: [] as KeyboardEntry[], matchedLen: 0 }
+  const exact: KeyboardEntry[] = []
+  const prefix: KeyboardEntry[] = []
+  for (const item of entries) {
+    if (item.f === q) {
+      exact.push(item)
+    } else if (item.f.startsWith(q)) {
+      prefix.push(item)
+    }
+    if (exact.length + prefix.length >= 60) break
+  }
+  if (exact.length + prefix.length > 0) {
+    return { candidates: [...exact, ...prefix].slice(0, 45), matchedLen: q.length }
+  }
+  for (let len = q.length - 1; len >= 1; len--) {
+    const sub = q.slice(0, len)
+    const subExact: KeyboardEntry[] = []
+    for (const item of entries) {
+      if (item.f === sub) subExact.push(item)
+      if (subExact.length >= 20) break
+    }
+    if (subExact.length > 0) {
+      return { candidates: subExact, matchedLen: len }
+    }
+  }
+  return { candidates: [] as KeyboardEntry[], matchedLen: 0 }
+}
+
 export default function OnlinePinyinKeyboard({ entries }: Props) {
   const [text, setText] = useState('')
   const [pinyinInput, setPinyinInput] = useState('')
   const [copied, setCopied] = useState(false)
   const [page, setPage] = useState(0)
 
-  const candidates = useMemo(() => {
-    const q = pinyinInput.trim().toLowerCase().replace(/u:/g, 'v')
-    if (!q) return []
-    const exact: KeyboardEntry[] = []
-    const prefix: KeyboardEntry[] = []
-    for (const item of entries) {
-      if (item.f === q) {
-        exact.push(item)
-      } else if (item.f.startsWith(q)) {
-        prefix.push(item)
-      }
-      if (exact.length + prefix.length >= 60) break
-    }
-    return [...exact, ...prefix].slice(0, 45)
-  }, [entries, pinyinInput])
+  const match = useMemo(() => findCandidates(entries, pinyinInput), [entries, pinyinInput])
+  const { candidates, matchedLen } = match
 
   const pageSize = 9
   const maxPage = Math.max(0, Math.ceil(candidates.length / pageSize) - 1)
   const visibleCandidates = candidates.slice(page * pageSize, (page + 1) * pageSize)
 
-  const commitCandidate = useCallback((word: string) => {
-    setText((prev) => prev + word)
-    setPinyinInput('')
-    setPage(0)
-  }, [])
+  const commitCandidate = useCallback(
+    (word: string) => {
+      setText((prev) => prev + word)
+      setPinyinInput((prev) => {
+        const trimmed = prev.trim()
+        return matchedLen > 0 && matchedLen < trimmed.length ? trimmed.slice(matchedLen) : ''
+      })
+      setPage(0)
+    },
+    [matchedLen],
+  )
 
   const handlePinyinKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === ' ' || e.key === 'Enter') {
