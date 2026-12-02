@@ -46,10 +46,9 @@ export async function generateMetadata({ params }: { params: Promise<{ level: st
   if (!dict) return {}
 
   const title = `HSK ${level} Word List — Type & Practise ${dict.length} Words`
-  const description =
-    `The full HSK ${level} vocabulary (${dict.length} words) with pinyin and English meanings. ` +
-    `Type the pinyin, hear the tone, and let spaced repetition bring back the words you miss. ` +
-    `Free, open source, no account.`
+  const description = level === '1'
+    ? `Read all ${dict.length} words in our HSK 2.0 Level 1 practice list with pinyin and English meanings. Practise typing online for free or download the Anki deck.`
+    : `Preview HSK ${level} words with pinyin and English meanings, then practise all ${dict.length} words in the app. Free, open source, no account.`
   return {
     title,
     description,
@@ -64,8 +63,10 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
   const dict = loadDict(level)
   if (!dict) notFound()
 
-  const preview = dict.words.slice(0, PREVIEW)
-  const rest = dict.length - preview.length
+  const isHskOne = level === '1'
+  const visibleWords = isHskOne ? dict.words : dict.words.slice(0, PREVIEW)
+  const rest = dict.words.length - visibleWords.length
+  const listedWords = isHskOne ? visibleWords : visibleWords.slice(0, 30)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -73,7 +74,7 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
       {
         '@type': 'LearningResource',
         name: `HSK ${level} Vocabulary Word List`,
-        description: `Complete HSK ${level} vocabulary (${dict.length} words) with pinyin, audio pronunciation, and English translations.`,
+        description: `HSK ${level} vocabulary with pinyin and English meanings. All ${dict.length} words are available for typing practice.`,
         educationalLevel: `HSK ${level}`,
         learningResourceType: 'Word List',
         inLanguage: ['zh', 'en'],
@@ -90,8 +91,8 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
       {
         '@type': 'ItemList',
         name: `HSK ${level} Core Words`,
-        numberOfItems: dict.length,
-        itemListElement: preview.slice(0, 30).map((w, idx) => ({
+        numberOfItems: listedWords.length,
+        itemListElement: listedWords.map((w, idx) => ({
           '@type': 'ListItem',
           position: idx + 1,
           name: w.word,
@@ -106,7 +107,7 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
             name: `How many words are in HSK ${level}?`,
             acceptedAnswer: {
               '@type': 'Answer',
-              text: `The HSK ${level} curriculum contains ${dict.length} standard vocabulary words.`,
+              text: `The TypingChinese HSK ${level} practice list contains ${dict.length} words.`,
             },
           },
           {
@@ -137,10 +138,22 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
       </h1>
 
       <p className="mt-4 text-sm leading-6 text-dim sm:text-base">
-        This is the complete HSK {level} word list with pinyin and English meanings. You can read it
-        here, or turn it into typing practice: look at the hanzi, type the pinyin on a normal
-        keyboard, and every word you miss comes back later for review.
+        {isHskOne
+          ? `Read all ${dict.length} words in the TypingChinese HSK 2.0 Level 1 practice list, with pinyin and English meanings.`
+          : `Preview HSK ${level} words with pinyin and English meanings. All ${dict.length} words are available in the app.`}
+        {' '}Practise on an English keyboard and review words you miss.
       </p>
+
+      {isHskOne && (
+        <p className="mt-2 text-sm leading-6 text-dim">
+          The list follows the 150-word scope published in the{' '}
+          <a className="underline" href="https://download.chinesetest.cn/newhsk-site/Syllabus/H1_DG.pdf">
+            HSK 2.0 Level 1 syllabus
+          </a>
+          . Pinyin and English meanings come from the{' '}
+          <a className="underline" href="/dicts/hsk1.json">TypingChinese practice dictionary</a>.
+        </p>
+      )}
 
       <div className="mt-6 flex flex-wrap items-center gap-3">
         <Link
@@ -164,7 +177,7 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
       </div>
 
       <h2 className="mt-10 text-lg font-semibold">
-        HSK {level} word list {preview.length ? `(first ${preview.length} of ${dict.length})` : ''}
+        HSK {level} word list ({rest > 0 ? `first ${visibleWords.length} of ${dict.length}` : `${dict.length} words`})
       </h2>
 
       <div className="mt-3 overflow-x-auto rounded-lg border border-line">
@@ -177,7 +190,7 @@ export default async function HskLevelPage({ params }: { params: Promise<{ level
             </tr>
           </thead>
           <tbody>
-            {preview.map((w) => (
+            {visibleWords.map((w) => (
               <tr key={w.word} className="border-t border-line">
                 <td className="whitespace-nowrap px-3 py-2 text-base">{w.word}</td>
                 <td className="whitespace-nowrap px-3 py-2 text-dim">{(w.pinyin ?? []).join(' ')}</td>

@@ -32,7 +32,8 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   const g = getGuide(slug)
   if (!g) notFound()
 
-  const others = GUIDES.filter((x) => x.slug !== g.slug)
+  const nextGuide = g.nextGuideSlug ? getGuide(g.nextGuideSlug) : undefined
+  const others = GUIDES.filter((x) => x.slug !== g.slug && x.slug !== nextGuide?.slug)
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -95,6 +96,14 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           Type pinyin, get graded letter by letter, and let spaced repetition
           bring back the words you miss. No account.
         </p>
+        {nextGuide && (
+          <p className="mt-3 text-sm text-dim">
+            <Link href={`/guides/${nextGuide.slug}`} className="underline">
+              {nextGuide.title}
+            </Link>
+            {' '}walks you through your first session, with examples of full pinyin and tone numbers.
+          </p>
+        )}
         <div className="mt-5 flex flex-wrap gap-3">
           <Link
             href="/practice"

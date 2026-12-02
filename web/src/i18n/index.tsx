@@ -130,7 +130,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   // html lang 跟随界面语言（TTS 的发音语言是显式指定的 zh-CN，不受影响）
   useEffect(() => {
     document.documentElement.lang = htmlLangOf(locale)
-    document.title = lookup(PACKS[locale] ?? en, 'app.title') ?? document.title
+    // 只翻译应用默认标题，保留路由自己的标题。
+    if (Object.values(PACKS).some(pack => pack.app.title === document.title)) {
+      document.title = (PACKS[locale] ?? en).app.title
+    }
   }, [locale])
 
   const value = useMemo<I18nValue>(() => {

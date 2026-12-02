@@ -12,8 +12,8 @@
  */
 export const en = {
   app: {
-    title: 'TypingChinese · Learn Chinese by Typing',
-    desc: 'Type pinyin to learn Chinese: follow-typing and dictation, live per-letter feedback, spaced-repetition reviews, mistake notebook and progress stats.',
+    title: 'TypingChinese · Typing Chinese & Learn Chinese Online',
+    desc: 'Typing Chinese made easy: learn Mandarin Chinese by typing pinyin, practise HSK 1–6 vocabulary, test your Chinese typing speed, and review with FSRS flashcards.',
   },
 
   nav: {
@@ -589,7 +589,7 @@ export const en = {
     "a11yX": "X (Twitter)",
     "a11yDiscord": "Discord community",
     "a11yXChat": "X group chat",
-    "eyebrow": "Learn Chinese by typing",
+    "eyebrow": "Typing Chinese · Learn Mandarin Online",
     "title1": "Type pinyin.",
     "title2a": "Learn ",
     "title2b": "Chinese.",

@@ -52,7 +52,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: BASE, lastModified: now, changeFrequency: 'weekly', priority: 1 },
+    { url: `${BASE}/keyboard`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${BASE}/typing-test`, lastModified: now, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${BASE}/pinyin`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
+    { url: `${BASE}/pinyin/quiz`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/write`, lastModified: now, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${BASE}/dicts`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${BASE}/guides`, lastModified: now, changeFrequency: 'weekly', priority: 0.7 },

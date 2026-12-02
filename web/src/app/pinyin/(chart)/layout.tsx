@@ -59,7 +59,7 @@ const pinyinJsonLd = {
   ],
 }
 
-export default function PinyinLayout({ children }: { children: React.ReactNode }) {
+export default function PinyinChartLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
       <script

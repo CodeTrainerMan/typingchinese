@@ -2,25 +2,25 @@ import type { Metadata } from 'next'
 import CyberLanding from '@/components/CyberLanding'
 import { ogImages, twitterImages } from '@/lib/seo'
 
-/** 首页元数据：精准匹配 "learn chinese by typing", "pinyin typing practice" 核心词 */
+/** 首页元数据：精准匹配 "typing chinese", "learn chinese", "pinyin typing practice" 核心词 */
 export const metadata: Metadata = {
-  title: 'TypingChinese — Learn Chinese & Pinyin by Typing | Free & Open Source',
+  title: 'TypingChinese — Typing Chinese & Learn Chinese by Pinyin Practice | Free',
   description:
-    'Master Chinese pinyin and characters through interactive typing practice. Features HSK 1–6 vocabulary lists, tone training, spaced-repetition (FSRS) review, and stroke order animations. 100% free, runs in your browser.',
+    'Learn Chinese by typing pinyin online. Free Chinese typing practice with HSK 1–6 vocabulary lists, tone training, FSRS spaced-repetition flashcards, online pinyin keyboard, and stroke order animations.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'TypingChinese — Learn Chinese & Pinyin by Typing',
+    title: 'TypingChinese — Typing Chinese & Learn Chinese by Pinyin Practice',
     description:
-      'Master Chinese pinyin and characters through interactive typing practice. Features HSK 1–6 vocabulary lists and spaced-repetition review.',
+      'Learn Chinese by typing pinyin online. Free Chinese typing practice with HSK 1–6 vocabulary, tone training, and FSRS spaced-repetition review.',
     url: 'https://www.typingchinese.club',
     type: 'website',
     images: ogImages,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TypingChinese — Learn Chinese & Pinyin by Typing',
+    title: 'TypingChinese — Typing Chinese & Learn Chinese by Pinyin Practice',
     description:
-      'Master Chinese pinyin and characters through interactive typing practice. Free & open source.',
+      'Learn Chinese by typing pinyin online. Free & open source Chinese typing practice.',
     images: twitterImages,
   },
 }

@@ -21,6 +21,7 @@ export interface Guide {
   keyword: string
   intro: string
   sections: GuideSection[]
+  nextGuideSlug?: string
 }
 
 export const GUIDES: Guide[] = [
@@ -223,6 +224,7 @@ export const GUIDES: Guide[] = [
     keyword: 'how to type chinese in whatsapp',
     intro:
       'A common misconception is that each app needs its own Chinese setting. It does not: input methods belong to the operating system. Install one at the system level and every app can use it.',
+    nextGuideSlug: 'pinyin-typing-practice-for-beginners',
     sections: [
       {
         h2: 'Why the app does not matter',
@@ -323,6 +325,125 @@ export const GUIDES: Guide[] = [
         h2: 'Practising it',
         body: [
           'TypingChinese grades against the same convention, so what you learn here transfers directly to Microsoft Pinyin, Gboard and every other IME.',
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'how-to-learn-chinese',
+    title: 'How to Learn Chinese for Beginners (Step-by-Step Study Plan)',
+    description:
+      'A practical roadmap to learn Mandarin Chinese from scratch: master pinyin and the 4 tones first, build HSK 1–6 vocabulary by typing, and retain words with FSRS spaced repetition.',
+    keyword: 'how to learn chinese',
+    intro:
+      'Learning Mandarin Chinese feels overwhelming until you break it into four sequential layers: pronunciation (pinyin + tones), core vocabulary (HSK 1–3), character recognition & stroke order, and spaced-repetition review. Typing pinyin connects all four layers in one daily habit.',
+    sections: [
+      {
+        h2: 'Step 1: Master Pinyin and the 4 Mandarin tones first',
+        body: [
+          'Pinyin is the phonetic alphabet of Mandarin Chinese. Spend your first week learning the 23 initials, 24 finals, and how the four tones change word meanings (for example, mā 妈 mother vs. mǎ 马 horse).',
+          'Use the interactive Pinyin Chart on TypingChinese to hear every syllable, then test your ear with the 10-question Pinyin Quiz.',
+        ],
+      },
+      {
+        h2: 'Step 2: Learn HSK 1–6 vocabulary by typing',
+        body: [
+          'Passive flashcard tapping makes it easy to fool yourself. Active recall—hearing or seeing an English prompt and typing the exact pinyin and tone numbers—forces your brain to retrieve both pronunciation and spelling.',
+          'Start with HSK 1 (150 words), then progress through HSK 2 and HSK 3 to cover everyday conversation.',
+        ],
+      },
+      {
+        h2: 'Step 3: Review missed words with FSRS spaced repetition',
+        body: [
+          'Every word you miss goes into your Mistake Notebook and is scheduled automatically by the FSRS algorithm right before you would forget it. Fifteen minutes a day beats cramming once a week.',
+        ],
+      },
+    ],
+    nextGuideSlug: 'learn-chinese-pinyin-guide',
+  },
+  {
+    slug: 'learn-chinese-pinyin-guide',
+    title: 'Complete Guide to Chinese Pinyin (Initials, Finals & Spelling Rules)',
+    description:
+      'Learn how Mandarin Chinese pinyin works: 23 initials, 24 finals, 16 whole syllables, tone mark placement, and tricky letters like j, q, x, zh, ch, sh, and ü.',
+    keyword: 'learn chinese pinyin',
+    intro:
+      'Hanyu Pinyin is the official romanization system for Standard Mandarin Chinese. Because it uses the Latin alphabet, English speakers can learn to read and type pinyin in a few days once they know where Mandarin sounds differ from English.',
+    sections: [
+      {
+        h2: 'Initials and Finals',
+        body: [
+          'Almost every Chinese syllable splits into an initial consonant (like b, p, m, f, zh, ch, sh) and a final vowel or nasal ending (like a, o, e, ai, ang, ong).',
+          'Sixteen whole syllables—such as zhi, chi, shi, ri, zi, ci, si, yi, wu, yu—are memorized as complete units.',
+        ],
+      },
+      {
+        h2: 'The tricky sounds for English speakers',
+        body: [
+          'Pay extra attention to j/q/x versus zh/ch/sh/r, and remember that ü is typed as v on QWERTY keyboards after n and l (nv for 女, lv for 绿), while written as u after j, q, x, and y.',
+        ],
+      },
+    ],
+    nextGuideSlug: 'chinese-tones-guide',
+  },
+  {
+    slug: 'chinese-tones-guide',
+    title: 'How to Master the 4 Mandarin Chinese Tones (With Typing Practice)',
+    description:
+      'Understand the 4 Mandarin Chinese tones plus the neutral tone: pitch contours, tone sandhi rules, and how to practice tone numbers (1–4) while typing pinyin.',
+    keyword: 'chinese tones guide',
+    intro:
+      'Mandarin Chinese is a tonal language: the pitch contour of a syllable changes its meaning completely. Learning tones early prevents fossilized pronunciation mistakes later.',
+    sections: [
+      {
+        h2: 'The four main tones + neutral tone',
+        body: [
+          'Every Mandarin syllable carries one of five pitch patterns:',
+        ],
+        list: [
+          '1st Tone (ā — high and flat, 55): mā 妈 (mother)',
+          '2nd Tone (á — rising, 35): má 麻 (hemp)',
+          '3rd Tone (ǎ — dipping/low, 214): mǎ 马 (horse)',
+          '4th Tone (à — sharp falling, 51): mà 骂 (scold)',
+          'Neutral Tone (a — light and short): ma 吗 (question particle)',
+        ],
+      },
+      {
+        h2: 'Practice tones actively with Tones Mode',
+        body: [
+          'In TypingChinese Settings, switch Answer Mode to Tones so you type the tone number after every syllable (e.g. zhong1guo2 for 中国). This trains tone recall alongside spelling.',
+        ],
+      },
+    ],
+    nextGuideSlug: 'hsk-1-to-6-study-guide',
+  },
+  {
+    slug: 'hsk-1-to-6-study-guide',
+    title: 'HSK 1–6 Vocabulary Guide: Word Counts, Flashcards & Typing Practice',
+    description:
+      'Everything you need to know about HSK 1 through HSK 6 vocabulary: cumulative word counts (150 to 5,000+ words), study timeline, and free Anki + typing practice.',
+    keyword: 'hsk 1 to 6 vocabulary guide',
+    intro:
+      'The HSK (Hanyu Shuiping Kaoshi) is the standard proficiency benchmark for Mandarin Chinese. Knowing how many words each level requires helps you set realistic weekly targets.',
+    sections: [
+      {
+        h2: 'HSK 1–6 Word Counts at a Glance',
+        body: [
+          'Each HSK level builds cumulatively on the previous level:',
+        ],
+        list: [
+          'HSK 1: 150 words — basic greetings, numbers, family, and daily verbs',
+          'HSK 2: 300 cumulative words — shopping, travel, weather, and comparisons',
+          'HSK 3: 600 cumulative words — everyday work, study, and opinions',
+          'HSK 4: 1,200 cumulative words — fluent discussion on common topics',
+          'HSK 5: 2,500 cumulative words — reading newspapers and watching Chinese media',
+          'HSK 6: 5,000+ cumulative words — advanced comprehension and idioms',
+        ],
+      },
+      {
+        h2: 'Study online or import into Anki',
+        body: [
+          'You can browse and practise all 5,004 HSK 1–6 words directly in your browser on TypingChinese, or download our free HSK 1–6 Anki deck (.apkg) with pinyin, tones, and English definitions.',
         ],
       },
     ],

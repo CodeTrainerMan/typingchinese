@@ -10,19 +10,23 @@ import AttributionCapture from '@/components/AttributionCapture'
 
 // 默认英文；用户在设置页切换语言后由 I18nProvider 同步 html lang 与 title
 export const metadata: Metadata = {
-  title: 'TypingChinese · Learn Chinese by Typing',
+  title: 'TypingChinese · Typing Chinese & Learn Chinese Online',
   description:
-    'Type pinyin to learn Chinese: follow-typing and dictation, live per-letter feedback, spaced-repetition reviews, mistake notebook and progress stats.',
+    'Free online Chinese typing practice and Mandarin learning platform: type pinyin to learn Chinese, HSK 1–6 vocabulary, online pinyin keyboard, typing speed test, stroke order, and FSRS spaced repetition.',
   metadataBase: new URL('https://www.typingchinese.club'),
   keywords: [
-    'learn Chinese',
+    'typing chinese',
+    'learn chinese',
+    'learn chinese online',
     'pinyin typing',
-    'Chinese typing practice',
+    'chinese typing practice',
+    'chinese typing test',
+    'online pinyin keyboard',
     'HSK vocabulary',
     'HSK 1-6 word lists',
     'type pinyin',
+    'chinese flashcards',
     'Chinese stroke order',
-    'pinyin keyboard',
     'spaced repetition Chinese',
     'learn mandarin',
   ],

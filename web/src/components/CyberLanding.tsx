@@ -390,8 +390,26 @@ export default function CyberLanding() {
           <Link href="/dashboard" className="cyber-footer-link">
             {t('landing.footerDashboard')} ↗
           </Link>
+          <Link href="/keyboard" lang="en" className="cyber-footer-link">
+            Online Chinese Keyboard
+          </Link>
+          <Link href="/typing-test" lang="en" className="cyber-footer-link">
+            Chinese Typing Test
+          </Link>
+          <Link href="/pinyin" lang="en" className="cyber-footer-link">
+            Pinyin Chart
+          </Link>
+          <Link href="/write" lang="en" className="cyber-footer-link">
+            Stroke Order
+          </Link>
+          <Link href="/hsk/1" lang="en" className="cyber-footer-link">
+            HSK 1–6 Word Lists
+          </Link>
+          <Link href="/course" lang="en" className="cyber-footer-link">
+            Chinese Courses
+          </Link>
           <Link href="/guides" lang="en" className="cyber-footer-link">
-            Chinese typing guides
+            Chinese Typing &amp; Learning Guides
           </Link>
           <span>{t('landing.footerStatus')}</span>
         </div>

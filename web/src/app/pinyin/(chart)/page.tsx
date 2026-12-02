@@ -27,7 +27,7 @@ function Cell({ item, onPlay }: { item: PinyinItem; onPlay: (item: PinyinItem) =
   )
 }
 
-export default function PinyinPage() {
+export default function PinyinChartPage() {
   const { t } = useI18n()
   const sound = usePinyinSound()
   const [current, setCurrent] = useState<PinyinItem | null>(null)
