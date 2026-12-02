@@ -26,12 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }))
 
-  // Geo 落地页：按地区/语言承接本地化搜索词
+  // 多语言/地区官网入口：小写短路径 /cn, /jp, /kr, /sa 等
   const regionPages = REGION_PAGES.map((p) => ({
-    url: `${BASE}/region/${p.code}`,
+    url: `${BASE}/${p.code.toLowerCase()}`,
     lastModified: now,
-    changeFrequency: 'monthly' as const,
-    priority: 0.5,
+    changeFrequency: 'weekly' as const,
+    priority: 0.8,
   }))
 
   // 指南内容层：承接 "how to type chinese on <device>" 类需求

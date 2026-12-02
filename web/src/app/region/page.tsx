@@ -8,13 +8,13 @@ import { ogImages, twitterImages } from '@/lib/seo'
  * （等于孤岛，既没内链也传不到权重）。这一页把它们串起来。
  */
 export const metadata: Metadata = {
-  title: 'Learn Chinese Typing by Region — Pinyin Practice for Speakers of 14 Languages',
+  title: 'Learn Chinese Typing by Region — Pinyin Practice for 15 Languages',
   description:
-    'Pinyin typing practice for learners around the world: Chinese, Japanese, Korean, Russian, French, German, Spanish, Portuguese, Thai, Vietnamese, Indonesian and English.',
+    'Pinyin typing practice for learners around the world: Chinese, Japanese, Korean, Arabic, Russian, French, German, Spanish, Portuguese, Thai, Vietnamese, Indonesian and English.',
   alternates: { canonical: '/region' },
   openGraph: {
     title: 'Learn Chinese Typing by Region',
-    description: 'Free pinyin typing practice, localised for learners in 15 countries and regions.',
+    description: 'Free pinyin typing practice, localised for learners in 18 countries and regions.',
     url: '/region',
     type: 'website',
     images: ogImages,
@@ -41,13 +41,15 @@ export default function RegionIndexPage() {
         {REGION_PAGES.map((p) => (
           <Link
             key={p.code}
-            href={`/region/${p.code}`}
+            href={`/${p.code.toLowerCase()}`}
             className="rounded-xl border border-line bg-card p-4 hover:bg-surface2"
           >
             <span className="block text-sm font-semibold text-ink2">
               {p.country} · {p.countryEn}
             </span>
-            <span className="mt-1 block text-xs text-dim">{p.officialLang}</span>
+            <span className="mt-1 block text-xs text-dim">
+              /{p.code.toLowerCase()} · {p.officialLang}
+            </span>
           </Link>
         ))}
       </div>
@@ -55,7 +57,7 @@ export default function RegionIndexPage() {
       <div className="mt-10 flex flex-wrap gap-3">
         <Link
           href="/practice"
-          className="inline-flex h-11 items-center rounded-lg bg-fg px-5 text-sm font-medium text-bg hover:opacity-90"
+          className="inline-flex h-11 items-center rounded-lg bg-brand px-5 text-sm font-medium text-white hover:opacity-90"
         >
           Start typing practice
         </Link>

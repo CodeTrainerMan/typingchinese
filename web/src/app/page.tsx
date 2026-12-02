@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 import CyberLanding from '@/components/CyberLanding'
+import { htmlLangOf } from '@/i18n/server'
+import { REGION_PAGES } from '@/lib/geo-pages'
 import { ogImages, twitterImages } from '@/lib/seo'
 
 /** 首页元数据：精准匹配 "typing chinese", "learn chinese", "pinyin typing practice" 核心词 */
@@ -7,7 +9,13 @@ export const metadata: Metadata = {
   title: 'TypingChinese — Typing Chinese & Learn Chinese by Pinyin Practice | Free',
   description:
     'Learn Chinese by typing pinyin online. Free Chinese typing practice with HSK 1–6 vocabulary lists, tone training, FSRS spaced-repetition flashcards, online pinyin keyboard, and stroke order animations.',
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    languages: Object.fromEntries([
+      ...REGION_PAGES.map((p) => [htmlLangOf(p.locale), `/${p.code.toLowerCase()}`]),
+      ['x-default', '/'],
+    ]),
+  },
   openGraph: {
     title: 'TypingChinese — Typing Chinese & Learn Chinese by Pinyin Practice',
     description:

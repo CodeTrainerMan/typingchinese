@@ -155,6 +155,31 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
 }
 
+export function I18nOverride({ locale, children }: { locale: Locale; children: ReactNode }) {
+  const patch = useSettingStore(s => s.patch)
+
+  useEffect(() => {
+    const st = useSettingStore.getState()
+    if (st.lang !== locale || st.langAuto) {
+      patch({ lang: locale, langAuto: false })
+    }
+  }, [locale, patch])
+
+  const value = useMemo<I18nValue>(() => {
+    const pack = PACKS[locale] ?? en
+    return {
+      locale,
+      t: ((key: MessageKey, params?: Record<string, string | number>) => {
+        const text = lookup(pack, key) ?? lookup(en, key) ?? key
+        return interpolate(text, params)
+      }) as TFn,
+      setLocale: next => patch({ lang: next, langAuto: false }),
+    }
+  }, [locale, patch])
+
+  return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>
+}
+
 export function useI18n(): I18nValue {
   return useContext(I18nContext)
 }
