@@ -61,10 +61,6 @@ export default function ChineseTypingTest({ words }: Props) {
 
   useEffect(() => {
     if (status !== 'running') return
-    if (timeLeft <= 0) {
-      setStatus('done')
-      return
-    }
     const timer = setInterval(() => {
       setTimeLeft((prev) => {
         if (prev <= 1) {
@@ -75,7 +71,7 @@ export default function ChineseTypingTest({ words }: Props) {
       })
     }, 1000)
     return () => clearInterval(timer)
-  }, [status, timeLeft])
+  }, [status])
 
   const current = queue[index % Math.max(1, queue.length)] ?? pool[0]
   const target = current?.f ?? ''
