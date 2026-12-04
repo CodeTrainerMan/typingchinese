@@ -129,6 +129,7 @@ export default function CourseLesson({ course, index }: { course: Course; index:
         <div className="course-header-badges">
           {isLatestCourse(course.slug) && <span className="course-today-badge">{t('course.today')}</span>}
           <span className="course-lesson-no">{t('course.lesson', { n: index + 1 })}</span>
+          <span className="course-theme-tag">{text(course.theme)}</span>
         </div>
         <h1>{text(course.title)}</h1>
         <p>{text(course.description)}</p>

@@ -40,6 +40,7 @@ export default function CourseIndex() {
               <div className="course-list-top">
                 <span className="course-lesson-no">{t('course.lesson', { n })}</span>
                 {isLatestCourse(c.slug) && <span className="course-today-badge">{t('course.today')}</span>}
+                <span className="course-theme-tag">{localized(c.theme, locale)}</span>
               </div>
               <h2>{localized(c.title, locale)}</h2>
               <p>{localized(c.description, locale)}</p>

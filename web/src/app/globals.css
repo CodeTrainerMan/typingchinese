@@ -212,6 +212,8 @@ button:not(:disabled):active {
 .course-header > p { margin: 12px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
 .course-header-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .course-today-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-size: 11px; font-weight: 600; }
+.course-theme-tag { display: inline-flex; align-items: center; padding: 4px 10px; border: 1px solid var(--brand); border-radius: 999px; font-size: 11px; font-weight: 600; color: var(--brand); white-space: nowrap; }
+.course-list-top .course-theme-tag { margin-left: auto; }
 .course-lesson-no { font-family: ui-monospace, Consolas, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
 .course-label { font-family: ui-monospace, Consolas, monospace; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
 .course-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; font-size: 12px; color: var(--dim); }

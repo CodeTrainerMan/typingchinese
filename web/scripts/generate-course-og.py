@@ -30,6 +30,7 @@ COURSES = [
     {
         "slug": "10-everyday-chinese-words",
         "no": "01",
+        "theme_en": "ATTITUDE & FEELINGS",
         "n_words": 10,
         "n_sentences": 30,
         "title_en": "10 Everyday Chinese Words",
@@ -42,6 +43,7 @@ COURSES = [
     {
         "slug": "10-most-common-chinese-words",
         "no": "02",
+        "theme_en": "GREETINGS & REPLIES",
         "n_words": 10,
         "n_sentences": 30,
         "title_en": "10 Most-Used Chinese Words",
@@ -54,6 +56,7 @@ COURSES = [
     {
         "slug": "10-chinese-words-for-daily-life",
         "no": "03",
+        "theme_en": "TIME & DAILY STATES",
         "n_words": 10,
         "n_sentences": 30,
         "title_en": "10 Daily-Life Chinese Words",
@@ -62,6 +65,61 @@ COURSES = [
         "sentence": "一起吃饭吧。",
         "pinyin": "Yìqǐ chīfàn ba.",
         "sentence2": "今天太累了。",
+    },
+    {
+        "slug": "10-chinese-words-for-ordering-food",
+        "no": "04",
+        "theme_en": "AT THE RESTAURANT",
+        "n_words": 20,
+        "n_sentences": 60,
+        "title_en": "Ordering Food in Chinese",
+        "sub_en": "order, ask, taste and pay like a local",
+        "words": [("点", "diǎn"), ("菜单", "cài dān"), ("辣", "là")],
+        "sentence": "不要太辣。",
+        "pinyin": "Bú yào tài là.",
+        "sentence2": "服务员，结账！",
+    },
+    {
+        "slug": "10-chinese-words-for-shopping", "no": "05", "theme_en": "SHOPPING & BARGAINING",
+        "n_words": 20, "n_sentences": 60, "title_en": "Shopping & Bargaining",
+        "sub_en": "ask the price, haggle, pay and return",
+        "words": [("买", "mǎi"), ("便宜", "pián yi"), ("打折", "dǎ zhé")],
+        "sentence": "便宜一点吧。", "pinyin": "Piányi yìdiǎn ba.", "sentence2": "这个多少钱？",
+    },
+    {
+        "slug": "10-chinese-words-for-getting-around", "no": "06", "theme_en": "GETTING AROUND",
+        "n_words": 20, "n_sentences": 60, "title_en": "Getting Around",
+        "sub_en": "taxis, directions and traffic",
+        "words": [("打车", "dǎ chē"), ("左", "zuǒ"), ("右", "yòu")],
+        "sentence": "往左拐。", "pinyin": "Wǎng zuǒ guǎi.", "sentence2": "堵车了。",
+    },
+    {
+        "slug": "10-chinese-words-for-office-work", "no": "07", "theme_en": "OFFICE & WORK",
+        "n_words": 20, "n_sentences": 60, "title_en": "At Work in Chinese",
+        "sub_en": "meetings, deadlines and messages",
+        "words": [("上班", "shàng bān"), ("开会", "kāi huì"), ("加班", "jiā bān")],
+        "sentence": "今天要加班。", "pinyin": "Jīntiān yào jiābān.", "sentence2": "搞定了！",
+    },
+    {
+        "slug": "10-chinese-words-at-the-doctor", "no": "08", "theme_en": "AT THE DOCTOR",
+        "n_words": 20, "n_sentences": 60, "title_en": "At the Doctor",
+        "sub_en": "describe symptoms and get better",
+        "words": [("生病", "shēng bìng"), ("疼", "téng"), ("药", "yào")],
+        "sentence": "我不舒服。", "pinyin": "Wǒ bù shūfu.", "sentence2": "一天吃几次？",
+    },
+    {
+        "slug": "10-chinese-words-for-travel", "no": "09", "theme_en": "TRAVEL & HOTELS",
+        "n_words": 20, "n_sentences": 60, "title_en": "Travel & Hotels",
+        "sub_en": "book, check in and find your way",
+        "words": [("订", "dìng"), ("酒店", "jiǔ diàn"), ("行李", "xíng li")],
+        "sentence": "我要入住。", "pinyin": "Wǒ yào rùzhù.", "sentence2": "房间在几楼？",
+    },
+    {
+        "slug": "10-chinese-words-for-online-chat", "no": "10", "theme_en": "ONLINE CHAT & MEMES",
+        "n_words": 20, "n_sentences": 60, "title_en": "Online Chat in Chinese",
+        "sub_en": "text, reply and send memes",
+        "words": [("哈哈", "hā hā"), ("在吗", "zài ma"), ("表情包", "biǎo qíng bāo")],
+        "sentence": "已读了还不回。", "pinyin": "Yǐdú le hái bù huí.", "sentence2": "发个表情包。",
     },
 ]
 
@@ -97,7 +155,7 @@ def render(c: dict) -> None:
         d.line([(x0, y0), (x0, y0 + dy * L)], fill=CYAN, width=3)
 
     x = 72
-    d.text((x, 56), f"// TYPINGCHINESE · COURSE {c['no']} — {c['n_words']} WORDS · {c['n_sentences']} SENTENCES", font=F("consola.ttf", 24), fill=CYAN)
+    d.text((x, 56), f"// TYPINGCHINESE · COURSE {c['no']} · {c['theme_en']}", font=F("consola.ttf", 24), fill=CYAN)
     d.text((x, 96), c["title_en"], font=F("msyhbd.ttc", 54), fill=WHITE)
     d.text((x, 172), c["sub_en"], font=F("msyh.ttc", 30), fill=GREY)
 
@@ -115,6 +173,8 @@ def render(c: dict) -> None:
     d.text((x, 466), c["sentence2"], font=F("msyh.ttc", 32), fill=GREY)
 
     d.text((x, 588), "typingchinese.club", font=F("consola.ttf", 24), fill=DIM)
+    # 词/句数放底部右侧，避开人物与左边的站点名
+    d.text((740, 588), f"{c['n_words']} WORDS · {c['n_sentences']} SENTENCES", font=F("consola.ttf", 20), fill=DIM, anchor="rs")
 
     OUT.mkdir(parents=True, exist_ok=True)
     img.save(OUT / f"course-{c['slug']}.png", optimize=True)
